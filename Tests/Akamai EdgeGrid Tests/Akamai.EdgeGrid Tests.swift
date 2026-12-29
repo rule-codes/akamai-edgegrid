@@ -1,4 +1,5 @@
 import Akamai_EdgeGrid
+import IETF_RFC_3986
 import Testing
 
 @Suite
@@ -65,25 +66,36 @@ struct `Akamai.EdgeGrid Tests` {
             .init("GET with query params and separator in path", "GET", "/testapi/v1/configs/111;222;333?from=12345&limit=200000", [], "", "pmQF7Is2+O4r/mMojPR4yeF58BrempNNoBX5/DT0Fxs="),
         ] as [Example]
     )
-    func `a request of Akamai's own suite gets Akamai's signature`(example: Example) {
+    func `a request of Akamai's own suite gets Akamai's signature`(example: Example) throws {
         let signed = ["X-Test1", "X-Test2", "X-Test3"].compactMap { name in example.headers.first { $0.name == name } }
-        let request = Akamai.EdgeGrid.Request(
-            method: example.method,
-            host: "akaa-baseurl-xxxxxxxxxxx-xxxxxxxxxxxxx.luna.akamaiapis.net",
-            path: example.path,
-            headers: signed,
-            content: Array(example.body.utf8),
-            limit: 2_048
+        let request = try #require(
+            Akamai.EdgeGrid.Request(
+                method: example.method,
+                url: IETF.RFC.`3986`.URI(unchecked: "https://akaa-baseurl-xxxxxxxxxxx-xxxxxxxxxxxxx.luna.akamaiapis.net" + example.path),
+                headers: signed,
+                content: Array(example.body.utf8),
+                limit: 2_048
+            )
         )
         #expect(Self.authorization(request) == Self.start + example.signature)
     }
 
     @Test
-    func `a request is signed over the first 131,072 bytes`() {
-        func request(_ count: Int) -> Akamai.EdgeGrid.Request {
-            .init(method: "POST", host: "h", path: "/", content: [UInt8](repeating: 1, count: count))
+    func `a request is signed over the first 131,072 bytes`() throws {
+        func request(_ count: Int) throws -> Akamai.EdgeGrid.Request {
+            let url = IETF.RFC.`3986`.URI(unchecked: "https://h/")
+            return try #require(Akamai.EdgeGrid.Request(method: "POST", url: url, content: [UInt8](repeating: 1, count: count)))
         }
-        #expect(request(131_072) == request(131_073) && request(131_072) != request(131_071))
+        #expect(try request(131_072) == request(131_073))
+        #expect(try request(131_072) != request(131_071))
+    }
+
+    @Test
+    func `a request is signed with the port it names, and no URL without a host is a request`() throws {
+        let port = try #require(Akamai.EdgeGrid.Request(method: "GET", url: IETF.RFC.`3986`.URI(unchecked: "https://h:8443/a?b=1")))
+        let plain = try #require(Akamai.EdgeGrid.Request(method: "GET", url: IETF.RFC.`3986`.URI(unchecked: "https://h/a?b=1")))
+        #expect(Self.authorization(port) != Self.authorization(plain))
+        #expect(Akamai.EdgeGrid.Request(method: "GET", url: IETF.RFC.`3986`.URI(unchecked: "/a")) == nil)
     }
 
     @Test

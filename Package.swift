@@ -38,6 +38,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "CPU", package: "cpu"),
                 .product(name: "Akamai", package: "akamai-publications"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
@@ -58,7 +59,8 @@ let package = Package(
         .testTarget(
             name: "Akamai EdgeGrid Tests",
             dependencies: [
-                .target(name: "Akamai EdgeGrid")
+                .target(name: "Akamai EdgeGrid"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
             ]
         ),
         .testTarget(
