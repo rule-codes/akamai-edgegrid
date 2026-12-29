@@ -1,5 +1,5 @@
 #if HTTPClient
-    public import Akamai_EdgeGrid
+    public import Akamai_Edge_Grid
     import Byte
     public import HTTP
     public import HTTP_Client

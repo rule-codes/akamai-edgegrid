@@ -1,5 +1,5 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
-    import Akamai_EdgeGrid
+    import Akamai_Edge_Grid
     import Benchmark
     import IETF_RFC_3986
     import Testing

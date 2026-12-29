@@ -1,4 +1,4 @@
-import Akamai_EdgeGrid
+import Akamai_Edge_Grid
 import IETF_RFC_3986
 import Testing
 

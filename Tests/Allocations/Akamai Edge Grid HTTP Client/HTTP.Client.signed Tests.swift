@@ -1,6 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
-    import Akamai_EdgeGrid
-    import Akamai_EdgeGrid_HTTP_Client
+    import Akamai_Edge_Grid
+    import Akamai_Edge_Grid_HTTP_Client
     import Benchmark
     import HTTP
     import HTTP_Client

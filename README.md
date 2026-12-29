@@ -9,8 +9,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/akamai-edgegrid", branch: "main")`
-- `.product(name: "Akamai EdgeGrid", package: "akamai-edgegrid")`
-- `.product(name: "Akamai EdgeGrid HTTP Client", package: "akamai-edgegrid")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "Akamai Edge Grid", package: "akamai-edgegrid")`
+- `.product(name: "Akamai Edge Grid HTTP Client", package: "akamai-edgegrid")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 
 Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
 
@@ -22,8 +22,8 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Products
 
-- `Akamai EdgeGrid` (library)
-- `Akamai EdgeGrid HTTP Client` (library)
+- `Akamai Edge Grid` (library)
+- `Akamai Edge Grid HTTP Client` (library)
 
 ## Traits
 

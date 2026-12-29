@@ -12,11 +12,11 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Akamai EdgeGrid", targets: ["Akamai EdgeGrid"]),
-        .library(name: "Akamai EdgeGrid HTTP Client", targets: ["Akamai EdgeGrid HTTP Client"]),
+        .library(name: "Akamai Edge Grid", targets: ["Akamai Edge Grid"]),
+        .library(name: "Akamai Edge Grid HTTP Client", targets: ["Akamai Edge Grid HTTP Client"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Akamai EdgeGrid HTTP Client: an http-client that signs each request with EdgeGrid")
+        .trait(name: "HTTPClient", description: "Akamai Edge Grid HTTP Client: an http-client that signs each request with EdgeGrid")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
@@ -33,7 +33,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Akamai EdgeGrid",
+            name: "Akamai Edge Grid",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "CPU", package: "cpu"),
@@ -46,9 +46,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Akamai EdgeGrid HTTP Client",
+            name: "Akamai Edge Grid HTTP Client",
             dependencies: [
-                .target(name: "Akamai EdgeGrid"),
+                .target(name: "Akamai Edge Grid"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["HTTPClient"])),
@@ -57,17 +57,17 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Akamai EdgeGrid Tests",
+            name: "Akamai Edge Grid Tests",
             dependencies: [
-                .target(name: "Akamai EdgeGrid"),
+                .target(name: "Akamai Edge Grid"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
             ]
         ),
         .testTarget(
-            name: "Akamai EdgeGrid HTTP Client Tests",
+            name: "Akamai Edge Grid HTTP Client Tests",
             dependencies: [
-                .target(name: "Akamai EdgeGrid"),
-                .target(name: "Akamai EdgeGrid HTTP Client"),
+                .target(name: "Akamai Edge Grid"),
+                .target(name: "Akamai Edge Grid HTTP Client"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["HTTPClient"])),
