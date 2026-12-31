@@ -95,6 +95,8 @@ struct `Akamai.EdgeGrid Tests` {
         let port = try #require(Akamai.EdgeGrid.Request(method: "GET", url: IETF.RFC.`3986`.URI(unchecked: "https://h:8443/a?b=1")))
         let plain = try #require(Akamai.EdgeGrid.Request(method: "GET", url: IETF.RFC.`3986`.URI(unchecked: "https://h/a?b=1")))
         #expect(Self.authorization(port) != Self.authorization(plain))
+        let large = try #require(Akamai.EdgeGrid.Request(method: "GET", url: IETF.RFC.`3986`.URI(unchecked: "https://h:99999/a?b=1")))
+        #expect(Self.authorization(large) != Self.authorization(plain))
         #expect(Akamai.EdgeGrid.Request(method: "GET", url: IETF.RFC.`3986`.URI(unchecked: "/a")) == nil)
     }
 
@@ -111,5 +113,10 @@ struct `Akamai.EdgeGrid Tests` {
         for text in ["\(Self.credential)", String(reflecting: Self.credential), dumped] {
             #expect(text.contains(Self.credential.client) && !text.contains(Self.credential.secret) && !text.contains(Self.credential.access))
         }
+    }
+
+    @Test
+    func `a nonce prints as its text`() {
+        #expect(Akamai.EdgeGrid.Nonce("nonce-1").description == "nonce-1")
     }
 }
