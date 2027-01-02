@@ -45,7 +45,7 @@
             let wire = Wire()
             var request = Request(method: method, target: .resource(IETF.RFC.`3986`.URI(unchecked: host + path)))
             for (name, value) in headers { request.headers.append(.init(name: .init(unchecked: name), value: .init(unchecked: value))) }
-            if let body { request.content = body.utf8.map { Byte($0) } }
+            if let body { request.content = [Byte](utf8: body) }
             _ = try await client(over: wire).send(request)
             return try #require(await wire.sent.first)
         }
